@@ -11,11 +11,11 @@ export interface Device {
     name: string;
     uniqueId: string;
     status: 'online' | 'offline' | 'unknown';
-    lastUpdate: Date;
+    lastUpdate: string;
 }
 
 // Location device
-export interface location {
+export interface Location {
     id: number;
     deviceId: number;
     latitude: number;
