@@ -11,6 +11,9 @@ export async function traccarLogin(email: string, password: string): Promise<{ u
             {
                 withCredentials: true,
                 timeout: 8000,
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
             }
         );
 
@@ -24,7 +27,7 @@ export async function traccarLogin(email: string, password: string): Promise<{ u
         return { user };
     } catch (err: any) {
         const msg = err?.response?.data || err?.message || 'Login error';
-        return { error: typeof msg === 'string' ? msg : JSON.stringify(msg)};
+        return { error: typeof msg === 'string' ? msg : JSON.stringify(msg) };
     }
 }
 
